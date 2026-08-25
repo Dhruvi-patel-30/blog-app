@@ -8,14 +8,10 @@ import {
   faBookOpen,
   faUser,
   faTag,
-  // faHeart as faHeartSolid,
 } from "@fortawesome/free-solid-svg-icons";
-// import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const BlogCard = ({ editIcon, deleteIcon, wishlistIcon }) => {
-  // const [isWishlisted, setIsWishlisted] = useState(false);
-
   return (
     <>
       <Col xs={12} md={6} lg={4} className="mb-3">

@@ -8,6 +8,8 @@ const UserInput = ({
   type,
   placeholder,
   value,
+  onChange,
+  name,
   className,
   className2,
 }) => {
@@ -21,6 +23,8 @@ const UserInput = ({
           type={type || "text"}
           placeholder={placeholder}
           value={value}
+          onChange={onChange}
+          name={name}
           className={`${className} focus-ring focus-ring-success border-success-subtle`}
         />
       </Form.Group>

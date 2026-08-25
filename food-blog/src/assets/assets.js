@@ -26,12 +26,9 @@ import people from "./people4.png";
 import book from "./book.png";
 import contactbg from "./contactbg2.png";
 import contactformbg from "./contactformbg.png";
-// import leaf1 from "./leaf4.png";
-// import leaf2 from "./leaf2.png";
-import profileHeadBg from './profilebg.png'
-import wishlistBg from './wishlistBg2.png'
-// import wishlistBg from "./3.png";
-
+import profileHeadBg from "./profilebg.png";
+import wishlistBg from "./wishlistBg2.png";
+import upload_img from "./upload2.png"
 
 export const assets = {
   formBg,
@@ -62,10 +59,9 @@ export const assets = {
   book,
   contactbg,
   contactformbg,
-  // leaf1,
-  // leaf2,
   profileHeadBg,
   wishlistBg,
+  upload_img,
 };
 
 export const formBgImg = {

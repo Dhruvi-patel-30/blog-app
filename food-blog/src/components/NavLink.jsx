@@ -8,19 +8,17 @@ const link = [
   { href: "./contact", page: "Contact" },
 ];
 
-const NavLink = ({className}) => {
+const NavLink = ({ className }) => {
   return (
     <>
-     
-        {link.map((item, index) => (
-          <NavbarLink
-            className="mb-2 justify-content-center"
-            key={index}
-            href={item.href}
-            pageName={item.page}
-          />
-        ))}
-      
+      {link.map((item, index) => (
+        <NavbarLink
+          className="mb-2 justify-content-center"
+          key={index}
+          href={item.href}
+          pageName={item.page}
+        />
+      ))}
     </>
   );
 };

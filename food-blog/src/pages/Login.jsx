@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { assets, containerStyle } from "../assets/assets";
 import { Container, Form, Card, Image, Col } from "react-bootstrap";
 import UserInput from "../components/UserInput";
@@ -7,8 +7,69 @@ import FormHeading from "../components/FormHeading";
 import LinkForm from "../components/LinkForm";
 import FormLabel from "../components/FormLabel";
 import SiteButton from "../components/SiteButton";
+import {
+  authStart,
+  authError,
+  loginSuccess,
+  resetState,
+  setToken
+} from "../redux/slices/authSlice";
+import { useNavigate } from "react-router-dom";
+import authServices from "../services/authService";
+import { useDispatch, useSelector } from "react-redux";
 
 const Login = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const { isLoading, isSuccess, isError, message, token } = useSelector(
+    (state) => state.auth,
+  );
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  useEffect(() => {
+    if (isError && message) {
+      alert(message);
+      dispatch(resetState());
+    }
+    if (isSuccess && message) {
+      alert(message);
+      dispatch(resetState());
+      navigate("/");
+    }
+  }, [message, dispatch]);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      dispatch(authStart());
+
+      const response = await authServices.login(formData);
+      console.log("LOGIN RESPONSE: ", response);
+      // const token = response.token;
+      // localStorage.setItem("axios token", JSON.stringify(token));
+            dispatch(setToken(response.token));
+      dispatch(loginSuccess(response));
+    } catch (error) {
+      console.log("STATUS:", error.response?.status);
+      console.log("BACKEND ERROR:", error.response.data);
+      console.log("FULL ERROR:", error);
+
+      const message = "Login failed";
+
+      dispatch(authError(message));
+    }
+  };
   return (
     <div
       style={{ minHeight: "100vh", overflowY: "auto", position: "relative" }}
@@ -39,15 +100,21 @@ const Login = () => {
               heading="Welcome Back!"
               subHeading="Login to continue your foodie journey "
             />
-            <Form className="px-2 mt-5">
+            <Form className="px-2 mt-5" onSubmit={handleSubmit}>
               <UserInput
                 type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="Enter Email"
                 className="form-control p-2"
                 className2="mb-4 px-lg-4"
               />
               <UserInput
                 type="Password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
                 placeholder="Enter Password"
                 className="form-control p-2"
                 className2="mb-4  px-lg-4"
@@ -61,6 +128,7 @@ const Login = () => {
 
               <div className="d-flex justify-content-center mb-3 mt-4">
                 <SiteButton
+                  type="submit"
                   text="Login"
                   variant={"success"}
                   className={"btn justify-content-center p-2"}

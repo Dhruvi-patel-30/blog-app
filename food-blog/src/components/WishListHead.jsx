@@ -22,7 +22,7 @@ const WishListHead = () => {
         style={{
           backgroundImage: `url(${assets.wishlistBg})`,
           backgroundSize: "cover",
-        //   backgroundPosition: "center",
+          //   backgroundPosition: "center",
           objectFit: "contain",
           zIndex: 0,
         }}
@@ -34,18 +34,6 @@ const WishListHead = () => {
           zIndex: 1,
         }}
       >
-        {/* <SiteButton
-          text="GET IN TOUCH"
-          className="text-success rounded-5 bg-success bg-opacity-10 border-0 p-2 mb-3"
-          style={{ maxWidth: "250px", width: "100%" }}
-          icon2={
-            <FontAwesomeIcon
-              icon={faEnvelope}
-              className="pe-2"
-              style={{ color: "rgb(45, 170, 105)" }}
-            />
-          }
-        /> */}
         <div className="d-flex align-items-center gap-3">
           <SiteText
             text="My"
@@ -61,7 +49,6 @@ const WishListHead = () => {
         <SiteText
           text="Your Favourite Food Posts"
           className="fs-4 fw-semibold display-md-4 hover text-success "
-        //   style={{ fontFamily: "Brush Script MT, cursive", color: "green" }}
         />
         <SiteText
           text="Here are the recepies and food stories you've saved for letter. Explore them anytime you want!"

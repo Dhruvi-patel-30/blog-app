@@ -15,7 +15,7 @@ const CategoryList = () => {
   return (
     <>
       {Category.map((item) => (
-        <option className="mb-2" key={item}>
+        <option className="mb-2" key={item} value={item}>
           {item}
         </option>
       ))}

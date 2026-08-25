@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Row, Col, Image, Form } from "react-bootstrap";
 import { assets } from "../assets/assets";
 import SiteText from "./SiteText";
@@ -9,6 +9,8 @@ import UserInput from "./UserInput";
 import FormLabel from "./FormLabel";
 
 const ProfileDetail = () => {
+  const [image, setImage] = useState("");
+  const imgPreview = (e) => {};
   return (
     <div className="border m-3 mt-5 mb-5 rounded">
       <Row className=" text-center justify content-between">

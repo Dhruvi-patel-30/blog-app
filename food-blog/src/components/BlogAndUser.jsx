@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   Container,
   Col,
@@ -21,9 +21,20 @@ import BlogCard from "./BlogCard";
 import CategoryList from "./CategoryList";
 import { useState } from "react";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchUserData } from "../redux/slices/userprofileSlice";
 
 const BlogAndUser = () => {
+  const dispatch = useDispatch();
   const [isWishlisted, setIsWishlisted] = useState(false);
+
+  // const users = useSelector((state) => state.userProfile);
+  const userSlice = useSelector((state) => state.profile.profileData.users);
+  console.log("current data...:", userSlice);
+
+  useEffect(() => {
+    dispatch(fetchUserData());
+  }, [dispatch]);
 
   return (
     <Container className="my-5">
@@ -46,26 +57,41 @@ const BlogAndUser = () => {
             </div>
 
             <ListGroup variant="flush " className="mt-4 ">
-              <ListGroup.Item className="d-flex mt-2 gap-3 gap-md-2 justify-content-lg-start justify-content-md-start justify-content-center align-items-center flex-md-column flex-lg-row">
-                <div
-                  className="border  justify-content-center align-items-center d-flex"
-                  style={{
-                    height: "50px",
-                    minWidth: "50px",
-                    borderRadius: "50%",
-                  }}
-                >
-                  <Image
-                    src={assets.book}
-                    roundedCircle
-                    className="w-100 h-100 object-fit-cover img-fluid roundedCircle"
-                  />
-                </div>
-                <SiteText text="dhruvi akabari" className="fs-4 mb-0 " />
-              </ListGroup.Item>
+              {userSlice && userSlice.length > 0 ? (
+                userSlice.map((data) => (
+                  <ListGroup.Item
+                    key={data._id}
+                    className="d-flex mt-2 gap-3 gap-md-2 justify-content-lg-start justify-content-md-start justify-content-center align-items-center flex-md-column flex-lg-row"
+                  >
+                    <div
+                      className="border p-1  justify-content-center align-items-center d-flex"
+                      style={{
+                        height: "80px",
+                        width: "80px",
+                        borderRadius: "50%",
+                      }}
+                    >
+                      <Image
+                        src={data.userphoto}
+                        roundedCircle
+                        className="w-100 h-100 object-fit-cover img-fluid roundedCircle"
+                      />
+                    </div>
+                    <div>
+                      <SiteText text={data.firstname} className="fs-4 mb-0 " />
+                      <SiteText text={data.lastname} className="fs-4 mb-0 " />
+                    </div>
+                  </ListGroup.Item>
+                ))
+              ) : (
+                <p>loading user</p>
+              )}
             </ListGroup>
           </Card>
         </Col>
+
+        {/* blog list */}
+
         <Col md={9} className="">
           <div className="align-items-center d-flex flex-column flex-md-row  flex-lg-row justify-content-between mt-5 mt-md-2 mb-4">
             {" "}

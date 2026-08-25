@@ -3,6 +3,7 @@ import Slider from "../components/Slider";
 import BlogAndUser from "../components/BlogAndUser";
 
 const HomePage = () => {
+  
   return (
     <>
       <Slider />

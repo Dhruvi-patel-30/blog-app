@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { assets } from "../assets/assets";
 import SiteText from "../components/SiteText";
 import { Form, FormControl, Image } from "react-bootstrap";
@@ -8,19 +8,71 @@ import FormLabel from "../components/FormLabel";
 import { useState } from "react";
 import { useRef } from "react";
 import CategoryList from "../components/CategoryList.jsx";
+import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import blogServices from "../services/blogService.js";
+import authSlice from "../redux/slices/authSlice.js";
 
 const AddBlog = () => {
-  const [image, setImage] = useState(assets.food9);
+  const navigate = useNavigate();
+
+  const { token } = useSelector((state) => state.auth);
+
+  const [error, setError] = useState(null);
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(assets.upload_img);
+  const [formData, setFormData] = useState({
+    title: "",
+    category: "",
+    content: "",
+  });
   const hiddenFileInput = useRef(null);
 
+  const handleInputChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
   const handleImageClick = () => {
     hiddenFileInput.current.click();
   };
 
   const handleImageChange = (e) => {
     if (e.target.files && e.target.files[0]) {
-      setImage(URL.createObjectURL(e.target.files[0]));
+      const selectedFile = e.target.files[0];
+      setImageFile(selectedFile);
+      setImagePreview(URL.createObjectURL(selectedFile));
     }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.title || !formData.category || !formData.content) {
+      alert("please fill in all Fields");
+      return;
+    }
+
+    try {
+      const data = new FormData();
+      data.append("title", formData.title);
+      data.append("category", formData.category);
+      data.append("content", formData.content);
+      if (imageFile) {
+        data.append("blog", imageFile);
+      }
+      const response = await blogServices.createBlog(data, token);
+      console.log("BLOG CREATED RESPONSE", response);
+      alert("Blog created successfully.");
+      navigate("/profile");
+    } catch (error) {
+      console.log(error);
+      setError("failed to blog created");
+    }
+  };
+  const imgReset = () => {
+    setImageFile(null);
+    setImagePreview(assets.upload_img);
   };
 
   return (
@@ -51,7 +103,10 @@ const AddBlog = () => {
           className="fw-semibold fs-2 text-center"
         />
 
-        <Form className="d-flex flex-column mt-2 w-100 align-items-center">
+        <Form
+          className="d-flex flex-column mt-2 w-100 align-items-center"
+          onSubmit={handleSubmit}
+        >
           <Form.Group
             className="mb-3 w-100 text-start"
             controlId="blogImageUpload"
@@ -69,7 +124,7 @@ const AddBlog = () => {
               accept="image/*"
             />
             <Image
-              src={image}
+              src={imagePreview}
               className="w-75 object-fit-cover p-1 rounded-5 img-fluid"
               onClick={handleImageClick}
               style={{
@@ -88,6 +143,9 @@ const AddBlog = () => {
               <FormLabel text="Blog Title" className="fs-6 fw-semibold mb-0" />
             }
             type="text"
+            name="title"
+            value={formData.title}
+            onChange={handleInputChange}
             placeholder="Enter Blog Title"
             className="p-2"
             className2="mb-3 w-100 text-start"
@@ -102,8 +160,15 @@ const AddBlog = () => {
               className="fs-6 fw-semibold mb-0"
               className2="d-flex"
             />
-            <Form.Select className="p-2 focus-ring focus-ring-success border-success-subtle">
-              <option className="bg-success-subtle">Select Category</option>
+            <Form.Select
+              className="p-2 focus-ring focus-ring-success border-success-subtle"
+              name="category"
+              value={formData.category}
+              onChange={handleInputChange}
+            >
+              <option className="bg-success-subtle" value="all">
+                Select Category
+              </option>
               <CategoryList />
             </Form.Select>
           </Form.Group>
@@ -116,6 +181,9 @@ const AddBlog = () => {
               />
             }
             as="textarea"
+            name="content"
+            value={formData.content}
+            onChange={handleInputChange}
             rows={4}
             placeholder="Write your blog content here..."
             className="p-2"
@@ -123,10 +191,13 @@ const AddBlog = () => {
           />
           <div className="d-flex flex-column flex-md-row flex-lg-row gap-4">
             <SiteButton
+              onClick={imgReset}
+              type="reset"
               text="cancle"
               className="mt-4 bg-transparent text-success border-success p-2"
             />
             <SiteButton
+              type="submit"
               text="Publish Blog"
               className="mt-lg-4 mt-2 bg-success border-0 p-2"
             />
