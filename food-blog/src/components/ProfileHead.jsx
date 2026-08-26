@@ -40,7 +40,7 @@ const ProfileHead = () => {
         <section>
           <SiteText text="My Profile" className="fw-bold fs-2 mb-0" />
           <SiteText
-            text="Manage Your Profile And Stories"
+            text="Manage Your Profile And Blogs"
             className="text-muted"
           />
         </section>

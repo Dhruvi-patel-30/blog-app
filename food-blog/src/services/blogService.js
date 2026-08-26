@@ -11,31 +11,28 @@ const createBlog = async (formData, token) => {
   return response.data;
 };
 
-const getBlog = async (token, userid = "", category = "") => {
-  const requesParams = {};
+// const getBlog = async (token, userid = "", category = "") => {
+//   const requesParams = {};
 
-  if(userid){
-    requesParams.userId = userid;
-  }
-  const response = await axiosInstance.get(
-    "/blog/get",
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      // params: {
-      //   userId: userid,
-      //   category: category === "all" ? "" : category,
-      // },
-      params : requesParams,
-    },
-  );
-  return response.data;
-};
+//   if(userid){
+//     requesParams.userId = userid;
+//   }
+//   const response = await axiosInstance.get(
+//     "/blog/get",
+//     {
+//       headers: {
+//         Authorization: `Bearer ${token}`,
+//       },
+
+//       params : requesParams,
+//     },
+//   );
+//   return response.data;
+// };
 
 const blogServices = {
   createBlog,
-  getBlog,
+  // getBlog,
 };
 
 export default blogServices;

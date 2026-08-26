@@ -2,32 +2,37 @@ import { createSlice } from "@reduxjs/toolkit";
 import userProfileServices from "../../services/userProfileService";
 
 const initialState = {
-  profileData: '',
-  token: localStorage.getItem("token") || null,
+  profileData: "",
+  isEdit: false,
 };
 
-const userProfileSlice = createSlice({
+const userListSlice = createSlice({
   name: "userProfile",
   initialState,
   reducers: {
-    fetchUserSuccess: (state, action) => {
+    fetchProfileSuccess: (state, action) => {
       state.profileData = action.payload;
+    },
+    editProfileStart: (state) => {
+      state.isEdit = true;
+    },
+    editProfileSuccess: (state) => {
+      state.isEdit = false;
     },
   },
 });
 
-export const { fetchUserSuccess } = userProfileSlice.actions;
-export default userProfileSlice.reducer;
+export const { fetchProfileSuccess, editProfileStart, editProfileSuccess } =
+  userListSlice.actions;
+export default userListSlice.reducer;
 
-export const fetchUserData = () => async (dispatch, getState) => {
+export const loadProfileData = () => async (dispatch, getState) => {
   try {
-    const token = getState().profile?.token;
-    console.log("token sent to api ", token);
-    const response = await userProfileServices.getUserList(token);
-    dispatch(fetchUserSuccess(response));
-
-    console.log("loged response", response);
+    const token = getState()?.auth?.token;
+    const response = await userProfileServices.userProfile(token);
+    dispatch(fetchProfileSuccess(response));
+    console.log(response);
   } catch (error) {
-    console.log("user data is not fetched");
+    console.error(error);
   }
 };

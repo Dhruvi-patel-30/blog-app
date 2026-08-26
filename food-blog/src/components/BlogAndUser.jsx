@@ -14,6 +14,7 @@ import {
   faUserGroup,
   faHeart as faHeartSolid,
 } from "@fortawesome/free-solid-svg-icons";
+import { faUser } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { assets } from "../assets/assets";
 import SiteButton from "./SiteButton";
@@ -22,14 +23,13 @@ import CategoryList from "./CategoryList";
 import { useState } from "react";
 import { faHeart as faHeartRegular } from "@fortawesome/free-regular-svg-icons";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchUserData } from "../redux/slices/userprofileSlice";
+import { fetchUserData } from "../redux/slices/userListSlice";
 
 const BlogAndUser = () => {
   const dispatch = useDispatch();
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  // const users = useSelector((state) => state.userProfile);
-  const userSlice = useSelector((state) => state.profile.profileData.users);
+  const userSlice = useSelector((state) => state.userList.profileData.users);
   console.log("current data...:", userSlice);
 
   useEffect(() => {
@@ -120,6 +120,17 @@ const BlogAndUser = () => {
           </div>
           <Row>
             <BlogCard
+              autherName={
+                <Card.Text className="fw-bold fs-5">
+                  <FontAwesomeIcon
+                    icon={faUser}
+                    style={{
+                      color: "rgba(63, 115, 27, 1.00)",
+                    }}
+                  />{" "}
+                  Author: <span className="fw-semibold">Auther Name</span>{" "}
+                </Card.Text>
+              }
               wishlistIcon={
                 <button
                   onClick={() => setIsWishlisted(!isWishlisted)}

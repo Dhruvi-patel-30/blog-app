@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import SiteText from "./SiteText";
 import { assets } from "../assets/assets";
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
@@ -22,10 +22,20 @@ import {
 } from "react-bootstrap";
 import BlogCard from "./BlogCard";
 import SiteButton from "./SiteButton";
-import { useDispatch, useSelector } from "react-redux";
-import blogServices from "../services/blogService";
+import { useSelector } from "react-redux";
+// import blogServices from "../services/blogService";
+import userProfileServices from "../services/userProfileService";
+import {
+  fetchProfileSuccess,
+  loadProfileData,
+} from "../redux/slices/userProfileSlice";
 
 const MyBlog = () => {
+  const { profileData } = useSelector((state) => state.profile);
+
+  const userBlog = profileData?.loginuserblog;
+  console.log(userBlog);
+
   return (
     <div
       className="m-3 rounded "
@@ -46,25 +56,33 @@ const MyBlog = () => {
       </div>
 
       <Row className="text-center mx-auto px-lg-4">
-        <BlogCard
-          editIcon={
-            <>
-              <Button
-                style={{ color: "rgba(73, 122, 35, 1.00)" }}
-                className="bg-transparent border-success p-2"
-              >
-                <FontAwesomeIcon icon={faPen} />
-              </Button>
-            </>
-          }
-          deleteIcon={
-            <>
-              <Button className="bg-transparent border-danger text-danger p-2">
-                <FontAwesomeIcon icon={faTrash} />
-              </Button>
-            </>
-          }
-        />
+        {userBlog && userBlog.length > 0 ? (
+          userBlog.map((blog) => (
+            <BlogCard
+              key={blog._id}
+              blogData={blog}
+              editIcon={
+                <>
+                  <Button
+                    style={{ color: "rgba(73, 122, 35, 1.00)" }}
+                    className="bg-transparent border-success p-2"
+                  >
+                    <FontAwesomeIcon icon={faPen} />
+                  </Button>
+                </>
+              }
+              deleteIcon={
+                <>
+                  <Button className="bg-transparent border-danger text-danger p-2">
+                    <FontAwesomeIcon icon={faTrash} />
+                  </Button>
+                </>
+              }
+            />
+          ))
+        ) : (
+          <p>NO BLOG FOUND</p>
+        )}
       </Row>
     </div>
   );

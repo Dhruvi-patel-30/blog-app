@@ -12,6 +12,7 @@ const UserInput = ({
   name,
   className,
   className2,
+  disabled,
 }) => {
   return (
     <>
@@ -19,6 +20,7 @@ const UserInput = ({
         {label}
         <Form.Control
           rows={rows}
+          disabled={disabled}
           as={as}
           type={type || "text"}
           placeholder={placeholder}
