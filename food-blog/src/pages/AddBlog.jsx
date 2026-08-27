@@ -12,12 +12,17 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import blogServices from "../services/blogService.js";
 import authSlice from "../redux/slices/authSlice.js";
+import { setIsEditMode } from "../redux/slices/blogSlice.js";
 
 const AddBlog = () => {
   const navigate = useNavigate();
-
+  const dispatch = useDispatch();
   const { token } = useSelector((state) => state.auth);
+  const { isEdit } = useSelector((state) => state.blog);
 
+  const hiddenFileInput = useRef(null);
+
+  const [blogId, setBlogId] = useState(null);
   const [error, setError] = useState(null);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(assets.upload_img);
@@ -26,7 +31,22 @@ const AddBlog = () => {
     category: "",
     content: "",
   });
-  const hiddenFileInput = useRef(null);
+
+  useEffect(() => {
+    if (isEdit) {
+      const blog = JSON.parse(localStorage.getItem("ediBlogData"));
+      if (blog) {
+        setBlogId(blog._id);
+        setFormData({
+          title: blog.title || "",
+          category: blog.category || "",
+          content: blog.description || "",
+        });
+        setImagePreview(blog.blogImagePath);
+        console.log("blog", blog);
+      }
+    }
+  }, [isEdit]);
 
   const handleInputChange = (e) => {
     setFormData({
@@ -52,19 +72,35 @@ const AddBlog = () => {
       alert("please fill in all Fields");
       return;
     }
-
+    if (formData.content.length < 100) {
+      alert("please enter blog description minimum 100 charactre");
+      return;
+    }
     try {
       const data = new FormData();
       data.append("title", formData.title);
       data.append("category", formData.category);
+      if (isEdit) {
+        data.append("description", formData.content);
+      }
       data.append("content", formData.content);
       if (imageFile) {
         data.append("blog", imageFile);
       }
-      const response = await blogServices.createBlog(data, token);
-      console.log("BLOG CREATED RESPONSE", response);
-      alert("Blog created successfully.");
-      navigate("/profile");
+      if (isEdit) {
+        const response = await blogServices.editBlog(data, token, blogId);
+        console.log("BLOG UPDATED SUCCESSFULLY", response);
+        alert("Blog Updated successfully");
+        dispatch(setIsEditMode(false));
+        localStorage.removeItem("ediBlogData");
+        navigate("/profile");
+      } else {
+        const response = await blogServices.createBlog(data, token);
+        console.log("BLOG CREATED RESPONSE", response);
+
+        alert("Blog created successfully.");
+        navigate("/profile");
+      }
     } catch (error) {
       console.log(error);
       setError("failed to blog created");
@@ -99,7 +135,7 @@ const AddBlog = () => {
         }}
       >
         <SiteText
-          text="Add New Blog"
+          text={isEdit ? "Edit Your Blog" : "Add New Blog"}
           className="fw-semibold fs-2 text-center"
         />
 
@@ -134,6 +170,7 @@ const AddBlog = () => {
                 minHeight: "100px",
                 maxWidth: "400px",
                 minWidth: "240px",
+                cursor: "pointer",
               }}
             />
           </Form.Group>
@@ -166,9 +203,10 @@ const AddBlog = () => {
               value={formData.category}
               onChange={handleInputChange}
             >
-              <option className="bg-success-subtle" value="all">
+              <option className="bg-success-subtle" value="">
                 Select Category
               </option>
+
               <CategoryList />
             </Form.Select>
           </Form.Group>
@@ -198,7 +236,7 @@ const AddBlog = () => {
             />
             <SiteButton
               type="submit"
-              text="Publish Blog"
+              text={isEdit ? "Update" : "Publish Blog"}
               className="mt-lg-4 mt-2 bg-success border-0 p-2"
             />
           </div>

@@ -54,15 +54,7 @@ const BlogCard = ({
               Category:{" "}
               <span className="fw-semibold">{blogData?.category}</span>{" "}
             </Card.Text>
-            {/* <Card.Text className="fw-bold fs-5">
-              <FontAwesomeIcon
-                icon={faUser}
-                style={{
-                  color: "rgba(63, 115, 27, 1.00)",
-                }}
-              />{" "}
-              Author: <span className="fw-semibold">Auther Name</span>{" "}
-            </Card.Text> */}
+
             {autherName}
             <Card.Text className="line-clamp-3">
               <span className="fw-bold ">Description: </span>
@@ -114,7 +106,7 @@ const BlogCard = ({
               style={{ color: "rgba(63, 115, 27, 1.00)" }}
             />{" "}
             <span className="fw-bold fs-5">Author:</span>{" "}
-            <span className="fs-5">{blogData?.author}</span>
+            <span className="fs-5">Auther Name</span>
           </div>
 
           <p

@@ -22,19 +22,28 @@ import {
 } from "react-bootstrap";
 import BlogCard from "./BlogCard";
 import SiteButton from "./SiteButton";
-import { useSelector } from "react-redux";
-// import blogServices from "../services/blogService";
+import { useDispatch, useSelector } from "react-redux";
 import userProfileServices from "../services/userProfileService";
 import {
   fetchProfileSuccess,
   loadProfileData,
 } from "../redux/slices/userProfileSlice";
+import { setIsEditMode } from "../redux/slices/blogSlice";
+import { useNavigate } from "react-router-dom";
 
 const MyBlog = () => {
   const { profileData } = useSelector((state) => state.profile);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const userBlog = profileData?.loginuserblog;
   console.log(userBlog);
+
+  const handleEditClick = (blog) => {
+    dispatch(setIsEditMode(true));
+    localStorage.setItem("ediBlogData", JSON.stringify(blog));
+    navigate("/addblog");
+  };
 
   return (
     <div
@@ -66,6 +75,7 @@ const MyBlog = () => {
                   <Button
                     style={{ color: "rgba(73, 122, 35, 1.00)" }}
                     className="bg-transparent border-success p-2"
+                    onClick={() => handleEditClick(blog)}
                   >
                     <FontAwesomeIcon icon={faPen} />
                   </Button>
