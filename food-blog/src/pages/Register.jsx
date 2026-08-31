@@ -109,8 +109,7 @@ const Register = () => {
       console.log("REGISTER RESPONSE:", response);
       dispatch(setToken(response.token));
       dispatch(signUpSuccess(response));
-
-      navigate("/");
+      window.location.href = "/";
     } catch (error) {
       console.log("STATUS:", error.response?.status);
       console.log("BACKEND ERROR:", error.response?.data);

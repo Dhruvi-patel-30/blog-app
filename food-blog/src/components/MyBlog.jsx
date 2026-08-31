@@ -24,6 +24,7 @@ import BlogCard from "./BlogCard";
 import SiteButton from "./SiteButton";
 import { useDispatch, useSelector } from "react-redux";
 import userProfileServices from "../services/userProfileService";
+import blogServices from "../services/blogService";
 import {
   fetchProfileSuccess,
   loadProfileData,
@@ -33,6 +34,7 @@ import { useNavigate } from "react-router-dom";
 
 const MyBlog = () => {
   const { profileData } = useSelector((state) => state.profile);
+  const { token } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -43,6 +45,15 @@ const MyBlog = () => {
     dispatch(setIsEditMode(true));
     localStorage.setItem("ediBlogData", JSON.stringify(blog));
     navigate("/addblog");
+  };
+
+  const handleDeleteClicke = async (blog) => {
+    console.log("delete blog", blog);
+    const blogId = blog._id;
+    console.log("id", blogId);
+    const response = await blogServices.deleteBlog(token, blogId);
+    alert("Blog Delete successfully");
+    window.location.reload();
   };
 
   return (
@@ -84,7 +95,12 @@ const MyBlog = () => {
               deleteIcon={
                 <>
                   <Button className="bg-transparent border-danger text-danger p-2">
-                    <FontAwesomeIcon icon={faTrash} />
+                    <FontAwesomeIcon
+                      icon={faTrash}
+                      onClick={() => {
+                        handleDeleteClicke(blog);
+                      }}
+                    />
                   </Button>
                 </>
               }

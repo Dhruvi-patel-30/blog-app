@@ -7,7 +7,7 @@ const initialState = {
 };
 
 const userListSlice = createSlice({
-  name: "userProfile",
+  name: "profile",
   initialState,
   reducers: {
     fetchProfileSuccess: (state, action) => {
@@ -31,7 +31,7 @@ export const loadProfileData = () => async (dispatch, getState) => {
     const token = getState()?.auth?.token;
     const response = await userProfileServices.userProfile(token);
     dispatch(fetchProfileSuccess(response));
-    console.log(response);
+    // console.log(response);
   } catch (error) {
     console.error(error);
   }

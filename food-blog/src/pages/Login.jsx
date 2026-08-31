@@ -12,7 +12,7 @@ import {
   authError,
   loginSuccess,
   resetState,
-  setToken
+  setToken,
 } from "../redux/slices/authSlice";
 import { useNavigate } from "react-router-dom";
 import authServices from "../services/authService";
@@ -39,7 +39,7 @@ const Login = () => {
     if (isSuccess && message) {
       alert(message);
       dispatch(resetState());
-      navigate("/");
+      window.location.href = "/";
     }
   }, [message, dispatch]);
 
@@ -58,7 +58,7 @@ const Login = () => {
       console.log("LOGIN RESPONSE: ", response);
       // const token = response.token;
       // localStorage.setItem("axios token", JSON.stringify(token));
-            dispatch(setToken(response.token));
+      dispatch(setToken(response.token));
       dispatch(loginSuccess(response));
     } catch (error) {
       console.log("STATUS:", error.response?.status);

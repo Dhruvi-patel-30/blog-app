@@ -3,7 +3,6 @@ import { Row, Col, Image } from "react-bootstrap";
 import { assets } from "../assets/assets";
 import SiteButton from "./SiteButton";
 import { faLeaf } from "@fortawesome/free-solid-svg-icons";
-// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import FontAwesomeIcon from "./FontAwesomeIcon";
 import SiteText from "./SiteText";
 

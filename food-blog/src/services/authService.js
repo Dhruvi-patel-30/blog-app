@@ -25,12 +25,22 @@ const ResetPassword = async (formData) => {
   return response.data;
 };
 
+const logOut = async (token) => {
+  const response = await axiosInstance.post("/auth/logout", {
+    Headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return response;
+};
+
 const authServices = {
   sendOtp,
   signUp,
   login,
   forgetOtp,
   ResetPassword,
+  logOut,
 };
 
 export default authServices;

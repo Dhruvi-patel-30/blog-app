@@ -25,7 +25,7 @@ const BlogCard = ({
 
   return (
     <>
-      <Col xs={12} md={6} lg={4} className="mb-3">
+      <Col xs={12} md={6} lg={4} className="mb-3 d-flex align-items-stretch">
         <Card className="hover">
           <div className="position-relative">
             <Card.Img

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
@@ -10,8 +10,42 @@ import { assets } from "../assets/assets";
 import NavbarLink from "./NavbarLink";
 import NavLink from "./NavLink";
 import FontAwesomeIcon from "./FontAwesomeIcon";
+import { useSelector, useDispatch } from "react-redux";
+import { loadProfileData } from "../redux/slices/userProfileSlice";
+import { fetchWishlist } from "../redux/slices/blogSlice";
+import authServices from "../services/authService";
+import { useNavigate } from "react-router-dom";
 
 const FoodNavbar = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { profileData } = useSelector((state) => state.profile);
+  const { token } = useSelector((state) => state.auth);
+  const { wishlistBlog } = useSelector((state) => state.blog);
+  const wishlistLength = wishlistBlog?.likes?.length || 0;
+
+  useEffect(() => {
+    if (token && !profileData) {
+      dispatch(loadProfileData());
+      dispatch(fetchWishlist());
+    }
+  }, [dispatch, profileData, token]);
+
+  const data = profileData.userdetail;
+  const img = data?.userImagePath;
+
+  const handleLogout = async (e) => {
+    try {
+      console.log("hello...");
+      const response = await authServices.logOut(token);
+      navigate("/login");
+      localStorage.removeItem("token");
+      console.log(response);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <>
       <Navbar
@@ -25,7 +59,7 @@ const FoodNavbar = () => {
           <div>
             <Navbar.Brand
               href="/"
-              className="d-flex align-items-center"
+              className="d-flex align-items-center "
               style={{
                 height: "100%",
                 position: "relative",
@@ -76,7 +110,7 @@ const FoodNavbar = () => {
                       fontSize: "0.65rem",
                     }}
                   >
-                    0
+                    {wishlistLength}
                   </span>
                 </div>
               </Nav.Link>
@@ -85,13 +119,15 @@ const FoodNavbar = () => {
                 className="d-flex align-items-center justify-content-center hover"
               >
                 <Image
-                  src={assets.new3}
+                  src={img}
+                  alt="profile"
                   roundedCircle
                   style={{ height: "45px", width: "45px", objectFit: "cover" }}
                 />
               </Nav.Link>
               <Nav.Link
-                href="/login"
+                onClick={handleLogout}
+                // href="/login"
                 className="d-flex align-items-center justify-content-center hover"
               >
                 <FontAwesomeIcon
